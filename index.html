@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live AI Voice Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@google/generative-ai@0.15.0/dist/index.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">ARIA AI Assistant</h1>
+            <div class="status" id="status">
+                <span class="status-text">Ready</span>
+                <div class="status-indicator" id="statusIndicator"></div>
+            </div>
+        </header>
+
+        <!-- Robot Avatar Area -->
+        <main class="robot-container">
+            <div class="robot" id="robot">
+                <div class="robot-head">
+                    <div class="eye left-eye" id="leftEye"></div>
+                    <div class="eye right-eye" id="rightEye"></div>
+                    <div class="mouth" id="mouth"></div>
+                </div>
+                <div class="robot-body">
+                    <div class="chest-light" id="chestLight"></div>
+                </div>
+            </div>
+            
+            <!-- Processing Indicator -->
+            <div class="processing-indicator" id="processingIndicator">
+                <div class="processing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <p>Processing...</p>
+            </div>
+        </main>
+
+        <!-- Controls -->
+        <section class="controls">
+            <button class="mic-button" id="micButton">
+                <span class="mic-icon">🎤</span>
+                <span class="button-text">Click to Speak</span>
+            </button>
+            
+            <div class="text-input-container">
+                <input type="text" id="textInput" placeholder="Or type your message here..." class="text-input">
+                <button id="sendButton" class="send-button">Send</button>
+            </div>
+            
+            <div class="conversation" id="conversation"></div>
+            
+            <button id="clearButton" class="clear-button">Clear Conversation</button>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+            <p>Connecting to AI...</p>
+        </div>
+
+        <!-- Error Modal -->
+        <div class="error-modal" id="errorModal">
+            <div class="error-content">
+                <h3>Connection Error</h3>
+                <p id="errorMessage">Unable to connect to AI service</p>
+                <button id="retryButton">Retry</button>
+                <button id="closeErrorModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
